@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../Models/StudentModel.dart'; // Chú ý đường dẫn import Model
+import '../../Models/StudentModel.dart';
 
 class RealInfoCard extends StatelessWidget {
   final StudentModel student;
@@ -145,7 +145,6 @@ class RealInfoCard extends StatelessWidget {
     );
   }
 
-  // --- CÁC HÀM TIỆN ÍCH (HELPER) ĐƯỢC ĐƯA VÀO ĐÂY ---
 
   Widget _buildHeader(double parentWidth) {
     return SizedBox(

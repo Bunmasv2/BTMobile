@@ -29,10 +29,9 @@ class _StudentDetailState extends State<StudentDetail> {
   }
 
   Future<void> _loadData() async {
-    // 1. Giả lập delay 2 giây
+    // Giả lập delay 2 giây
     await Future.delayed(const Duration(seconds: 4));
 
-    // 2. Lấy version
     final packageInfo = await PackageInfo.fromPlatform();
 
     if (mounted) {
@@ -69,13 +68,12 @@ class _StudentDetailState extends State<StudentDetail> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: cardMaxWidth),
                 child: _isLoading
-                    ? const LoadingSkeleton() // Widget từ file loading_skeleton.dart
-                    : RealInfoCard(student: widget.student), // Widget từ file real_info_card.dart
+                    ? const StudentDetailSkeleton()
+                    : RealInfoCard(student: widget.student),
               ),
 
               const SizedBox(height: 20),
 
-              // Hiển thị Version
               Text(
                 _isLoading ? "Đang tải dữ liệu..." : "Version: $_appVersion",
                 style: TextStyle(color: Colors.grey[600], fontSize: 12),
